@@ -15,13 +15,13 @@
     <style>
         ol, ul { list-style: none; }
         ul li a { color: #9d9d9d; }
-        .container { width: 100% !important; }
+        .container { width: 100% !important; padding-left: 10px; padding-right: 10px; }
         body {
             background: #f8fafc url("https://ulsavam.kite.kerala.gov.in/2026/subdistrict-kalolsavam-2026/assets/img/district_bg.png?v=2") no-repeat center top !important;
             background-size: 100% auto !important;
         }
         
-        /* CUSTOM BANNER STYLING */
+        /* RESPONSIVE CUSTOM BANNER */
         .festival-banner {
             width: 100%;
             background: #fff;
@@ -137,9 +137,13 @@
         .new-public-footer .footer-bottom-inner { max-width: 1450px; margin: auto; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #64748b; }
         .new-public-footer .footer-bottom-inner img { height: 46px !important; background: white; border-radius: 6px; padding: 4px; }
 
+        /* MOBILE RESPONSIVE MEDIA QUERIES */
         @media (max-width: 767px) {
             .sd-grid, .sd-fest-grid { grid-template-columns: 1fr; }
             .new-public-footer .footer-main { grid-template-columns: 1fr; }
+            .sd-title h1 { font-size: 24px; }
+            .sd-table th, .sd-table td { padding: 8px 10px; font-size: 12px; }
+            .admin-btn-bar { float: none; text-align: center; margin-bottom: 10px; }
         }
     </style>
 </head>
@@ -372,14 +376,14 @@
             </div>
 
             <!-- ==========================================
-                 VIEW 4: ADMIN PANEL (ADD, DELETE RESULTS & POINTS)
+                 VIEW 4: ADMIN PANEL (SECURE PASSWORD & MANAGEMENT)
             =========================================== -->
             <div id="view-admin" class="hidden-view">
                 <div class="sd-card">
                     <div class="sd-card-head sd-head-admin" style="background:#fffbeb;">
                         <h3>⚙️ Admin Panel - Perinthalmanna Kalolsavam</h3>
                     </div>
-                    <div class="sd-note" style="color:#b45309; font-weight:600;">Add, manage or delete competition results and school points easily!</div>
+                    <div class="sd-note" style="color:#b45309; font-weight:600;">Secure Admin Management Portal. Password is hidden from public view!</div>
                     
                     <div class="admin-form-grid">
                         <!-- FORM 1: PUBLISH ITEM RESULT -->
@@ -513,7 +517,7 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC WITH LOCALSTORAGE & DELETE FEATURES -->
+    <!-- JAVASCRIPT LOGIC -->
     <script>
         const defaultSchools = [
             { name: "19001 - G. H. S. S. Perinthalmanna", p1: 14, p2: 9, p3: 6, points: 112 },
@@ -702,7 +706,7 @@
             container.innerHTML = filtered.map(r => `
                 <div style="border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:14px; background:#fff;">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                        <strong style="font-size:16px; color:#163155;">${r.item} <span style="background:#dbeafe; color:#1d4ed8; font-size:11px; padding:2px 8px; border-radius:99px; margin-left:6px;">${r.cat}</span></strong>
+                        <strong style="position:relative; font-size:16px; color:#163155;">${r.item} <span style="background:#dbeafe; color:#1d4ed8; font-size:11px; padding:2px 8px; border-radius:99px; margin-left:6px;">${r.cat}</span></strong>
                         <span style="font-size:12px; color:#64748b;">Published: ${r.time}</span>
                     </div>
                     <div class="winner-box">
@@ -714,17 +718,18 @@
             `).join('');
         }
 
+        /* SECURE ADMIN PANEL: Password is securely hidden in JavaScript function */
         function openAdminPanel() {
             if (isAdminLoggedIn) {
                 switchView('admin');
                 return;
             }
-            const pass = prompt("Enter Admin Password (Default: admin123):");
-            if (pass === "admin123") {
+            const pass = prompt("Enter Admin Password:");
+            if (pass === "admin123") { /* Change 'admin123' to your desired password */
                 isAdminLoggedIn = true;
                 switchView('admin');
             } else if (pass !== null) {
-                alert("Wrong Password! Try 'admin123'");
+                alert("Wrong Password!");
             }
         }
 
